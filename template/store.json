@@ -1,0 +1,46 @@
+{
+  "storeName": "Atlas Coffee Gear",
+  "whatsappNumber": "212600000000",
+  "language": "fr",
+  "direction": "ltr",
+  "themeMode": "dark",
+  "primaryColor": "#10b981",
+  "currency": "MAD",
+  "currencyPosition": "after",
+  "shippingCost": 0,
+  "logoUrl": "",
+  "heroImageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80",
+  "announcement": "Livraison gratuite partout au Maroc • Paiement à la livraison (COD)",
+  "heroTag": "Édition Limitée",
+  "heroTitle": "Préparez un café d'exception à la maison",
+  "heroSubtitle": "Machines espresso portables et accessoires barista sélectionnés pour les amateurs de café.",
+  "heroCta": "Voir le catalogue",
+  "catalogHeading": "Nos Produits",
+  "footerNote": "Paiement à la livraison • Service client WhatsApp 7j/7",
+  "showAgencyCredit": true,
+  "agencyCreditText": "Powered by Anas For Tech",
+  "agencyCreditUrl": "https://anasfortech.anas-tech.workers.dev",
+  "labels": {},
+  "products": [
+    {
+      "id": "p1",
+      "name": "Mini Machine Espresso Portable",
+      "category": "Machines",
+      "price": 449,
+      "oldPrice": 599,
+      "badge": "Best-Seller",
+      "imageUrl": "https://images.unsplash.com/photo-1585515320310-259814833e62?auto=format&fit=crop&w=700&q=80",
+      "description": "Extraction haute pression compatible capsules et café moulu."
+    },
+    {
+      "id": "p2",
+      "name": "Moulin à Café Manuel Acier",
+      "category": "Accessoires",
+      "price": 189,
+      "oldPrice": 249,
+      "badge": "-24%",
+      "imageUrl": "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=700&q=80",
+      "description": "Meules coniques en acier inoxydable avec réglage précis."
+    }
+  ]
+}

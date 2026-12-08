@@ -1,1 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="docTitle">Boutique en ligne</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar" id="announcementBar">Livraison rapide • Paiement à la livraison (COD)</div>
 
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">
+        <img id="storeLogoImg" class="brand-logo hidden" alt="Logo" />
+        <span class="brand-badge" id="storeMonogram">ST</span>
+        <span class="brand-name" id="storeName">Ma Boutique</span>
+      </a>
+
+      <div class="header-actions">
+        <div class="search-box">
+          <input type="search" id="searchInput" placeholder="Rechercher..." />
+        </div>
+        <button class="cart-trigger" id="openCartBtn" aria-label="Cart">
+          <span class="cart-icon">🛍️</span>
+          <span id="cartBtnLabel">Panier</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section" id="heroSection">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-pill" id="heroTag">Nouvelle Collection</span>
+        <h1 id="heroTitle">Des produits sélectionnés avec soin</h1>
+        <p id="heroSubtitle">Commandez facilement en quelques clics et recevez votre commande chez vous avec paiement à la livraison.</p>
+        <a href="#catalog" class="btn-primary" id="heroCta">Découvrir les produits</a>
+      </div>
+      <div class="hero-visual">
+        <img id="heroImage" src="" alt="Featured" class="hidden" />
+        <div class="hero-placeholder" id="heroPlaceholder">
+          <div class="hero-card-glow"></div>
+          <span id="heroPlaceholderText">100% Qualité • COD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <main class="container catalog-section" id="catalog">
+    <div class="catalog-top">
+      <h2 id="catalogHeading">Nos Produits</h2>
+      <div class="category-pills" id="categoryPills"></div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+    <div class="empty-state hidden" id="emptyState">Aucun produit trouvé.</div>
+  </main>
+
+  <!-- Footer with Lead-Gen Attribution -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong id="footerStoreName">Ma Boutique</strong>
+        <p class="footer-note" id="footerNote">Paiement sécurisé à la livraison • Support rapide via WhatsApp</p>
+      </div>
+      <div class="footer-credit" id="poweredByWrap">
+        <a id="poweredByLink" href="https://anasfortech.anas-tech.workers.dev" target="_blank" rel="noopener">
+          Powered by Anas For Tech
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart & WhatsApp Checkout Drawer -->
+  <div class="drawer-backdrop hidden" id="cartBackdrop"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3 id="drawerTitle">Votre Panier</h3>
+      <button class="icon-close" id="closeCartBtn">✕</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsWrap"></div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <h4 id="checkoutHeading">Informations de livraison (COD)</h4>
+      <input type="text" id="custName" required placeholder="Nom complet" />
+      <input type="tel" id="custPhone" required placeholder="Téléphone (ex: 06...)" />
+      <input type="text" id="custCity" required placeholder="Ville" />
+      <input type="text" id="custAddress" placeholder="Adresse / Quartier (Optionnel)" />
+
+      <div class="totals-box">
+        <div class="total-row">
+          <span id="subtotalLabel">Sous-total</span>
+          <span id="subtotalVal">0</span>
+        </div>
+        <div class="total-row">
+          <span id="shippingLabel">Livraison</span>
+          <span id="shippingVal">0</span>
+        </div>
+        <div class="total-row grand-total">
+          <span id="totalLabel">Total</span>
+          <span id="totalVal">0</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-whatsapp" id="whatsappSubmitBtn">
+        💬 Commander sur WhatsApp
+      </button>
+    </form>
+  </aside>
+
+  <script src="store.js"></script>
+</body>
+</html>
