@@ -1,1 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFT Store Engine — Static Storefront Generator</title>
+  <link rel="stylesheet" href="builder.css" />
+  <!-- JSZip for 1-click static ZIP export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+</head>
+<body>
+  <header class="studio-topbar">
+    <div class="studio-brand">
+      <span class="logo-dot"></span>
+      <strong>AFT Store Engine</strong>
+      <span class="version-pill">V1 • Static + WhatsApp COD</span>
+    </div>
+    <div class="studio-actions">
+      <button id="importJsonBtn" class="btn-ghost">📂 Import store.json</button>
+      <input type="file" id="importJsonFile" accept=".json" class="hidden" />
+      <button id="exportJsonBtn" class="btn-ghost">⬇️ Download store.json</button>
+      <button id="exportZipBtn" class="btn-export">🚀 Export Client Website (.ZIP)</button>
+    </div>
+  </header>
 
+  <main class="studio-workspace">
+    <!-- Left Configuration Inspector -->
+    <section class="inspector-panel">
+      <div class="tabs-bar">
+        <button class="tab-btn active" data-tab="tab-brand">1. Brand & Lang</button>
+        <button class="tab-btn" data-tab="tab-products">2. Products</button>
+        <button class="tab-btn" data-tab="tab-texts">3. Texts & Agency</button>
+      </div>
+
+      <!-- TAB 1: Brand, WhatsApp, Language, Colors -->
+      <div class="tab-pane active" id="tab-brand">
+        <div class="form-group">
+          <label>Client Store Name</label>
+          <input type="text" id="cfgStoreName" value="Atlas Coffee Gear" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>WhatsApp Number (with country code)</label>
+            <input type="text" id="cfgWhatsapp" value="212600000000" placeholder="2126XXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Language Preset</label>
+            <select id="cfgLanguage">
+              <option value="fr" selected>Français (LTR)</option>
+              <option value="ar">العربية (RTL Auto)</option>
+              <option value="en">English (LTR)</option>
+              <option value="es">Español (LTR)</option>
+              <option value="custom">Other / Custom Language</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Text Direction</label>
+            <select id="cfgDirection">
+              <option value="ltr" selected>Left-to-Right (LTR)</option>
+              <option value="rtl">Right-to-Left (RTL — Arabic/Hebrew/Urdu)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Theme Mode</label>
+            <select id="cfgThemeMode">
+              <option value="dark" selected>Dark Mode (Modern)</option>
+              <option value="light">Light Mode (Clean)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Brand Accent Color</label>
+            <input type="color" id="cfgPrimaryColor" value="#10b981" />
+          </div>
+          <div class="form-group">
+            <label>Currency Symbol / Code</label>
+            <input type="text" id="cfgCurrency" value="MAD" />
+          </div>
+          <div class="form-group">
+            <label>Shipping Fee (0 = Free)</label>
+            <input type="number" id="cfgShipping" value="0" min="0" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Logo Image URL (Optional)</label>
+          <input type="url" id="cfgLogoUrl" placeholder="https://i.ibb.co/.../logo.png" />
+        </div>
+
+        <div class="form-group">
+          <label>Hero Banner Image URL (Optional)</label>
+          <input type="url" id="cfgHeroImageUrl" value="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80" />
+        </div>
+      </div>
+
+      <!-- TAB 2: Products Manager -->
+      <div class="tab-pane" id="tab-products">
+        <div class="products-toolbar">
+          <span>Manage Client Catalog (Image URLs)</span>
+          <button id="addProductBtn" class="btn-add-prod">+ Add Product</button>
+        </div>
+        <div id="productsEditorList" class="products-editor-list"></div>
+      </div>
+
+      <!-- TAB 3: Custom Texts (Any Language) & Agency Attribution -->
+      <div class="tab-pane" id="tab-texts">
+        <div class="form-group">
+          <label>Top Announcement Bar</label>
+          <input type="text" id="cfgAnnouncement" value="Livraison gratuite partout au Maroc • Paiement à la livraison (COD)" />
+        </div>
+        <div class="form-group">
+          <label>Hero Badge</label>
+          <input type="text" id="cfgHeroTag" value="Édition Limitée" />
+        </div>
+        <div class="form-group">
+          <label>Hero Headline</label>
+          <input type="text" id="cfgHeroTitle" value="Préparez un café d'exception à la maison" />
+        </div>
+        <div class="form-group">
+          <label>Hero Subtitle</label>
+          <textarea id="cfgHeroSubtitle" rows="2">Machines espresso portables et accessoires barista sélectionnés pour les amateurs de café.</textarea>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Hero CTA Button</label>
+            <input type="text" id="cfgHeroCta" value="Voir le catalogue" />
+          </div>
+          <div class="form-group">
+            <label>Catalog Heading</label>
+            <input type="text" id="cfgCatalogHeading" value="Nos Produits" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Footer Note</label>
+          <input type="text" id="cfgFooterNote" value="Paiement à la livraison • Service client WhatsApp 7j/7" />
+        </div>
+
+        <hr class="divider" />
+        <h4 class="section-mini-title">Lead-Gen Attribution & UI Overrides</h4>
+        <label class="checkbox-row">
+          <input type="checkbox" id="cfgShowCredit" checked />
+          Show "Powered by Anas For Tech" footer badge (Free Tier)
+        </label>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Agency Credit Text</label>
+            <input type="text" id="cfgCreditText" value="Powered by Anas For Tech" />
+          </div>
+          <div class="form-group">
+            <label>Agency Link URL</label>
+            <input type="url" id="cfgCreditUrl" value="https://anasfortech.anas-tech.workers.dev" />
+          </div>
+        </div>
+
+        <details class="custom-lang-box">
+          <summary>Custom UI Labels (For German, Turkish, Amazigh, etc.)</summary>
+          <div class="form-row">
+            <div class="form-group"><label>Cart Label</label><input type="text" id="lblCart" placeholder="Cart" /></div>
+            <div class="form-group"><label>All Category</label><input type="text" id="lblAll" placeholder="All" /></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Add Button</label><input type="text" id="lblAdd" placeholder="+ Add" /></div>
+            <div class="form-group"><label>WhatsApp Order Btn</label><input type="text" id="lblOrderBtn" placeholder="Order on WhatsApp" /></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Right Live Preview -->
+    <section class="preview-panel">
+      <div class="preview-bar">
+        <span>Live Client Storefront Preview</span>
+        <div class="device-toggles">
+          <button class="dev-btn active" data-width="100%">🖥️ Desktop</button>
+          <button class="dev-btn" data-width="390px">📱 Mobile</button>
+        </div>
+      </div>
+      <div class="iframe-stage">
+        <iframe id="storePreviewFrame" src="../template/index.html"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script src="builder.js"></script>
+</body>
+</html>
